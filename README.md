@@ -2,7 +2,7 @@
 
 This repository illustrates an example of streaming order changes from an Autonomous AI JSON Database to a Kafka topic. Downstream applications such as inventory, analytics, email, and audit can consume the same topic.
 
-The example also uses Kafka Connect with the official **MongoDB Kafka Source Connector** and the **Oracle API for MongoDB**
+The example also uses Kafka Connect with the official MongoDB Kafka Source Connector and the Oracle API  for MongoDB
 
 ## Streaming Flow
 
@@ -38,7 +38,7 @@ java -version
 
 ## Set Up Kafka
 
-[Download](https://kafka.apache.org/downloads) and extract the **Apache Kafka 4.3.1** binary distribution for Scala 2.13 and extract it in the working folder, for example, `/Users/mongo-api`.
+[Download](https://kafka.apache.org/downloads) the **Apache Kafka 4.3.1** binary distribution for Scala 2.13 and extract it in the working folder, for example, `/Users/mongo-api`.
 
 ## Initialize Kafka Storage
 
