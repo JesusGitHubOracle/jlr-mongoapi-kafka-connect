@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Appenders>
+    <Console name="Console">
+      <PatternLayout pattern="[%d] %p %X{connector.context}%m (%c:%L)%n"/>
+    </Console>
+    <RollingFile name="ConnectLog" fileName="${sys:kafka.logs.dir}/connect.log"
+                 filePattern="${sys:kafka.logs.dir}/connect-%d{yyyy-MM-dd-HH}.log">
+      <PatternLayout pattern="[%d] %p %X{connector.context}%m (%c:%L)%n"/>
+      <TimeBasedTriggeringPolicy modulate="true" interval="1"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Logger name="com.mongodb.kafka.connect.util.ConnectionValidator">
+      <RegexFilter regex="(?s)Permission validation failed due to: .*error 59 .*Unknown command rolesInfo\..*"
+                   onMatch="DENY" onMismatch="NEUTRAL"/>
+    </Logger>
+    <Logger name="org.mongodb.driver.protocol.event">
+      <RegexFilter regex="Exception thrown raising command succeeded event to listener com\.mongodb\.kafka\.connect\.source\.MongoSourceTask\$1@[0-9a-fA-F]+"
+                   onMatch="DENY" onMismatch="NEUTRAL"/>
+    </Logger>
+    <Root level="INFO">
+      <AppenderRef ref="Console"/>
+      <AppenderRef ref="ConnectLog"/>
+    </Root>
+  </Loggers>
+</Configuration>
