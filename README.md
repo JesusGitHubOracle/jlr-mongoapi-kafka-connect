@@ -2,7 +2,7 @@
 
 This repository illustrates an example of streaming order changes from an Autonomous AI JSON Database to a Kafka topic. Downstream applications such as inventory, analytics, email, and audit can consume the same topic.
 
-The example also uses Kafka Connect with the official MongoDB Kafka Source Connector and the Oracle API  for MongoDB
+The example also uses Kafka Connect with the official **MongoDB Kafka Source Connector** and the **Oracle API for MongoDB**
 
 ## Streaming Flow
 
