@@ -92,12 +92,16 @@ Copy the following files and directories to your working directory
   | Delete the topic and its records | `scripts/06-drop-topic.sh --yes` |
   | Stop Kafka | `scripts/07-stop-kafka.sh` |
 
-- The broker and consumer run in the background. Their logs are `.run/kafka.log` and `.run/consumer.log`. Kafka Connect runs in the foreground with quiet logging enabled by default. Set `CONNECT_QUIET_LOGS=0` for full diagnostics. The stop scripts target processes started by the corresponding demo scripts. Stop Connect before deleting the topic.
+  - The broker and consumer run in the background. Their logs are `.run/kafka.log` and `.run/consumer.log`.
 
-- The directory `config/`  Kafka Connect reads its worker, source connector, and logging settings from here.
- [`config/connect-standalone.properties`](config/connect-standalone.properties) configures the standalone worker, Kafka address, offset file, and plugin path.
- [`config/mongodb-source-orders.properties`](config/mongodb-source-orders.properties) streams `shop.orders` to `mongo.orders.cdc` and reads `MONGODB_URI` from the shell environment.
- [`config/connect-quiet-log4j2.xml`](config/connect-quiet-log4j2.xml) configures logging for the documented `CONNECT_QUIET_LOGS=1` launch.
+  - Kafka Connect runs in the foreground with quiet logging enabled by default. Set `CONNECT_QUIET_LOGS=0` for full diagnostics.
+  
+  - The stop scripts target processes started by the corresponding scripts. **Stop Kafka Connect** before deleting the topic.
+
+- Kafka Connect reads its worker, source connector, and logging settings from `config/`.
+  - [`config/connect-standalone.properties`](config/connect-standalone.properties) configures the standalone worker, Kafka address, offset file, and plugin path.
+  - [`config/mongodb-source-orders.properties`](config/mongodb-source-orders.properties) streams `shop.orders` to `mongo.orders.cdc` and reads `MONGODB_URI` from the shell environment.
+  - [`config/connect-quiet-log4j2.xml`](config/connect-quiet-log4j2.xml) configures logging for the documented `CONNECT_QUIET_LOGS=1` launch.
 
 ## Step 1: Start Kafka
 
@@ -166,7 +170,9 @@ use shop
 if (!db.getCollectionNames().includes("orders")) {
   db.createCollection("orders");
 }
-db.runCommand({ collMod: "orders", enableChangeStream: {} })
+db.runCommand({ collMod: "orders", 
+                preview:true,
+                enableChangeStream: {preAndPost:true} });
 ```
 
 Confirm the command returns `ok: 1`. Exit the shell with `exit` before starting Connect in `T3`.
@@ -230,7 +236,6 @@ If no events appear in Kafka:
 
 ## References
 
-- [MongoDB Kafka Source Connector](https://www.mongodb.com/docs/kafka-connector/current/source-connector/)
 - [MongoDB Kafka Source Connector Configuration Properties](https://www.mongodb.com/docs/kafka-connector/current/source-connector/configuration-properties/)
 - [Oracle API for MongoDB - Feature Support](https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/support-mongodb-apis-operations-and-data-types-reference.html)
 - [MongoDB Change Streams](https://www.mongodb.com/docs/manual/changeStreams/)
@@ -254,4 +259,4 @@ If no events appear in Kafka:
    scripts/07-stop-kafka.sh
    ```
 
-Kafka storage, connector offsets, and the Oracle collection remain available for another run. If you deleted the topic, recreate it before starting Connect again. Removing `orders` does not remove Kafka records that have already been published.
+NOTE: If you deleted the Kafka topic, recreate it before starting Kafka Connect again. Removing `orders` does not remove Kafka records that have already been published.
