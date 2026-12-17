@@ -237,7 +237,7 @@ If no events appear in Kafka:
 ## References
 
 - [MongoDB Kafka Source Connector Configuration Properties](https://www.mongodb.com/docs/kafka-connector/current/source-connector/configuration-properties/)
-- [Oracle API for MongoDB - Feature Support](https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/support-mongodb-apis-operations-and-data-types-reference.html)
+- [Oracle API for MongoDB](https://docs.oracle.com/en/database/oracle/mongodb-api/mgapi/index.html)
 - [MongoDB Change Streams](https://www.mongodb.com/docs/manual/changeStreams/)
 - [Apache Kafka Quickstart](https://kafka.apache.org/quickstart)
 
@@ -259,4 +259,4 @@ If no events appear in Kafka:
    scripts/07-stop-kafka.sh
    ```
 
-NOTE: If you deleted the Kafka topic, recreate it before starting Kafka Connect again. Removing `orders` does not remove Kafka records that have already been published.
+NOTE:   If you deleted the Kafka topic, recreate it before starting Kafka Connect again. Removing `orders` does not remove Kafka records that have already been published.
